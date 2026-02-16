@@ -3,14 +3,8 @@ import { storage } from "./storage";
 
 export async function seedDatabase() {
   const existingPackages = await storage.getPackages();
-  if (existingPackages.length > 0) {
-    console.log("Database already seeded with packages.");
-    return;
-  }
-
-  console.log("Seeding database with packages...");
-
-  const packages = [
+  
+  const packagesData = [
     {
       name: "Bali Paradise Escape",
       location: "Bali, Indonesia",
@@ -60,12 +54,66 @@ export async function seedDatabase() {
       features: ["City Pass", "Broadway Show Ticket", "Statue of Liberty Tour", "Rooftop Bar Access"],
       rating: "4.6",
       duration: "4 Days, 3 Nights"
+    },
+    {
+      name: "Parisian Romance",
+      location: "Paris, France",
+      price: 1900,
+      description: "Experience the magic of the City of Light. Enjoy a dinner cruise on the Seine and a visit to the Eiffel Tower.",
+      image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34",
+      features: ["Seine Dinner Cruise", "Eiffel Tower Access", "Louvre Museum Pass", "Charming Hotel"],
+      rating: "4.8",
+      duration: "5 Days, 4 Nights"
+    },
+    {
+      name: "Safari Adventure",
+      location: "Maasai Mara, Kenya",
+      price: 2800,
+      description: "Witness the Great Migration and the Big Five in their natural habitat with our premium safari package.",
+      image: "https://images.unsplash.com/photo-1516426122078-c23e76319801",
+      features: ["Game Drives", "Luxury Tent Stay", "All Meals Included", "Expert Guide"],
+      rating: "4.9",
+      duration: "6 Days, 5 Nights"
+    },
+    {
+      name: "Great Barrier Reef Exploration",
+      location: "Queensland, Australia",
+      price: 2100,
+      description: "Dive into the world's largest coral reef system. Perfect for snorkeling, diving, and island hopping.",
+      image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+      features: ["Snorkeling Gear", "Catamaran Trip", "Island Resort Stay", "Guided Dive"],
+      rating: "4.7",
+      duration: "5 Days, 4 Nights"
+    },
+    {
+      name: "Tuscan Vineyard Escape",
+      location: "Tuscany, Italy",
+      price: 1750,
+      description: "Indulge in the finest wines and rolling hills of Tuscany. A peaceful retreat for food and wine enthusiasts.",
+      image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963",
+      features: ["Wine Tasting", "Farm-to-Table Meals", "Boutique Villa", "Cooking Class"],
+      rating: "4.8",
+      duration: "4 Days, 3 Nights"
+    },
+    {
+      name: "Icelandic Northern Lights",
+      location: "Reykjavik, Iceland",
+      price: 2400,
+      description: "Chase the Aurora Borealis and relax in geothermal spas. A winter wonderland adventure like no other.",
+      image: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7",
+      features: ["Aurora Hunt", "Blue Lagoon Entry", "Golden Circle Tour", "Glacier Hike"],
+      rating: "4.9",
+      duration: "5 Days, 4 Nights"
     }
   ];
 
-  for (const pkg of packages) {
-    await storage.createPackage(pkg);
+  for (const pkg of packagesData) {
+    const exists = existingPackages.find(p => p.name === pkg.name);
+    if (!exists) {
+      console.log(`Adding package: ${pkg.name}`);
+      await storage.createPackage(pkg);
+    }
   }
 
-  console.log("Database seeded successfully.");
+  console.log("Database seed check complete.");
 }
